@@ -4,9 +4,9 @@ Terraform module aligned with HashiCorp Validated Designs (HVD) to deploy Bounda
 
 ## Boundary Architecture
 
-This diagram shows a Boundary deployment with one controller and two sets of Boundary Workers, one for ingress and another for egress. Please review [Boundary deployment customizations doc](https://github.com/hashicorp/terraform-aws-boundary-enterprise-controller-hvd/blob/main/docs/boundary-deployment-customizations.md) to understand different deployment settings for the Boundary deployment.
+This diagram shows a Boundary deployment with one controller and two sets of Boundary Workers, one for ingress and another for egress. Please review [Boundary deployment customizations doc](docs/boundary-deployment-customizations.md) to understand different deployment settings for the Boundary deployment.
 
-![Boundary on AWS](https://raw.githubusercontent.com/hashicorp/terraform-aws-boundary-enterprise-controller-hvd/refs/heads/main/docs/images/boundary-diagram.png)
+![Boundary on AWS](docs/images/boundary-diagram.png)
 
 ## Prerequisites
 
@@ -37,7 +37,7 @@ This diagram shows a Boundary deployment with one controller and two sets of Bou
 - **Boundary TLS certificate private key** - file in PEM format, base64-encoded into a string, and stored as a plaintext secret.
 - **TLS CA bundle** - file in PEM format, base64-encoded into a string, and stored as a plaintext secret.
 
->📝 Note: see the [Boundary cert rotation docs](https://github.com/hashicorp/terraform-aws-boundary-enterprise-controller-hvd/blob/main/docs/boundary-cert-rotation.md) for instructions on how to base64-encode the certificates with proper formatting.
+>📝 Note: see the [Boundary cert rotation docs](docs/boundary-cert-rotation.md) for instructions on how to base64-encode the certificates with proper formatting.
 
 ### Compute
 
@@ -54,7 +54,7 @@ This module supports creating the necessary KMS keys, Root, Recovery, Worker and
 
 1. Create/configure/validate the applicable [prerequisites](#prerequisites).
 
-1. Nested within the [examples](https://github.com/hashicorp/terraform-aws-boundary-enterprise-controller-hvd/blob/main/examples/) directory are subdirectories that contain ready-made Terraform configurations of example scenarios for how to call and deploy this module. To get started, choose an example scenario. If you are not sure which example scenario to start with, then we recommend starting with the [default](https://github.com/hashicorp/terraform-aws-boundary-enterprise-controller-hvd/blob/main/examples/default) example.
+1. Nested within the [examples](examples/) directory are subdirectories that contain ready-made Terraform configurations of example scenarios for how to call and deploy this module. To get started, choose an example scenario. If you are not sure which example scenario to start with, then we recommend starting with the [default](examples/default) example.
 
 1. Copy all of the Terraform files from your example scenario of choice into a new destination directory to create your root Terraform configuration that will manage your Boundary deployment. If you are not sure where to create this new directory, it is common for us to see users create an `environments/` directory at the root of this repo, and then a subdirectory for each Boundary instance deployment, like so:
 
@@ -83,7 +83,7 @@ This module supports creating the necessary KMS keys, Root, Recovery, Worker and
 
 1. (Optional) Uncomment and update the [S3 remote state backend](https://developer.hashicorp.com/terraform/language/settings/backends/s3) configuration provided in the `backend.tf` file with your own custom values. While this step is highly recommended, it is technically not required to use a remote backend config for your Boundary deployment.
 
-1. Copy the provided `terraform.tfvars.example` file and rename it to `terraform.tfvars`. Then, replace or validate all of the variable values enclosed in the `< >` characters with your own custom values. Inline helper comments are included with some of the variables to help guide you in setting appropriate values. For detailed information about each input variable, as well as additional optional inputs, refer to the variable descriptions, the [deployment customizations documentation](https://github.com/hashicorp/terraform-aws-boundary-enterprise-controller-hvd/blob/main/docs/boundary-deployment-customizations.md), or the [example README](https://github.com/hashicorp/terraform-aws-boundary-enterprise-controller-hvd/blob/main/examples/default/README.md) for additional configuration guidance.
+1. Copy the provided `terraform.tfvars.example` file and rename it to `terraform.tfvars`. Then, replace or validate all of the variable values enclosed in the `< >` characters with your own custom values. Inline helper comments are included with some of the variables to help guide you in setting appropriate values. For detailed information about each input variable, as well as additional optional inputs, refer to the variable descriptions, the [deployment customizations documentation](docs/boundary-deployment-customizations.md), or the [example README](examples/default/README.md) for additional configuration guidance.
 
 1. Navigate to the directory of your newly created Terraform configuration for your Boundary Controller deployment, and run `terraform init`, `terraform plan`, and `terraform apply`.
 
@@ -123,11 +123,11 @@ This module supports creating the necessary KMS keys, Root, Recovery, Worker and
 
 Below are links to docs pages related to deployment customizations and day 2 operations of your Boundary Controller instance.
 
-- [Deployment Customizations](https://github.com/hashicorp/terraform-aws-boundary-enterprise-controller-hvd/blob/main/docs/boundary-deployment-customizations.md)
-- [Upgrading Boundary version](https://github.com/hashicorp/terraform-aws-boundary-enterprise-controller-hvd/blob/main/docs/boundary-version-upgrades.md)
-- [Rotating Boundary TLS/SSL certificates](https://github.com/hashicorp/terraform-aws-boundary-enterprise-controller-hvd/blob/main/docs/boundary-cert-rotation.md)
-- [Updating/modifying Boundary configuration settings](https://github.com/hashicorp/terraform-aws-boundary-enterprise-controller-hvd/blob/main/docs/boundary-config-settings.md)
-- [Authenticate to Boundary Cluster with Boundary CLI](https://github.com/hashicorp/terraform-aws-boundary-enterprise-controller-hvd/blob/main/docs/boundary-cli-auth.md)
+- [Deployment Customizations](docs/boundary-deployment-customizations.md)
+- [Upgrading Boundary version](docs/boundary-version-upgrades.md)
+- [Rotating Boundary TLS/SSL certificates](docs/boundary-cert-rotation.md)
+- [Updating/modifying Boundary configuration settings](docs/boundary-config-settings.md)
+- [Authenticate to Boundary Cluster with Boundary CLI](docs/boundary-cli-auth.md)
 
 
 ## Troubleshooting
